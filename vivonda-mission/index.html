@@ -20,6 +20,7 @@ function frame(t){
  }else if(t<10.75){
  let i=t<6.5?0:t<8.5?1:2,st=[4.5,6.5,8.5][i],u=t-st;
  let w=['Уча.','Помагам.','Участвам.'][i],desc=['Усвоявам нови умения.','Давам от времето си.','Имам глас в моята общност.'][i];
+ if(i<2)a+=show(st-.4,118,216,['Еразъм+','Европейски корпус за солидарност'][i],i===0?108:81,'programme');
  a+=show(st-.12,95,620,w,[358,283,250][i],'w')+show(st+.5,118,828,desc,65,'sub');
  let x=1560+95*Math.cos(u*2.5),y=410+110*Math.sin(u*2.5);
  obj=leaf(x,y,1.15+.65*E(u,.18,.7),i*65+u*34);
@@ -28,7 +29,7 @@ function frame(t){
  a+=reveal(550,100,820,480,E(t,10.65,.65),group('translate(345 -180) scale(1.2)',symbol),'logo');
  a+=reveal(460,460,1000,235,E(t,11,.68),group('translate(345 -180) scale(1.2)',wordmark),'brand');
  const centered=(str,y,size,start,id)=>reveal(20,y-size,1880,size*1.4,E(t,start,.48),'<g text-anchor="middle">'+text(960,y,str,size,ink,500)+'</g>',id);
- a+=centered('Запознай се с Вивонда',775,66,11.58,'cta')+centered('Еразъм+  ·  Европейски корпус за солидарност',915,49,12.27,'programs');
+ a+=centered('Запознай се с Вивонда',775,66,11.58,'cta');
  }
  let zoom=1+.002*t;
  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect width="1920" height="1080" fill="${dark?ink:paper}"/>${group('translate(960 540) scale('+zoom+') translate(-960 -540)',a+obj)}</svg>`
